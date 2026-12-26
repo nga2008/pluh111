@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Pháp Luật Đại Cương (PLUH111 - FTU Master)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        ftu: {
+                            50: '#fdf2f2',
+                            100: '#fbe5e5',
+                            200: '#f5cccc',
+                            300: '#eba3a3',
+                            400: '#de6d6d',
+                            500: '#c93e3e',
+                            600: '#ab2424',
+                            700: '#8b0000', /* FTU Crimson */
+                            800: '#730000',
+                            900: '#5c0000',
+                            950: '#380000',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn:disabled {
+            cursor: default;
+        }
+        .timer-warning {
+            animation: pulse 1s infinite;
+            color: #fecaca;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-ftu-700 text-white shadow-lg sticky top-0 z-40 border-b border-ftu-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-white text-ftu-700 flex items-center justify-center font-extrabold text-sm shadow-md shrink-0 tracking-tight">
+                    FTU
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold leading-tight tracking-tight">Pháp Luật Đại Cương (PLUH111 - FTU)</h1>
+                    <p class="text-[11px] sm:text-xs text-ftu-100 mt-0.5">105 câu hỏi cốt lõi &amp; Tóm tắt chuẩn hóa theo slide PGS.TS Ngô Quốc Chiến</p>
+                </div>
+            </div>
+
+            <!-- 2 Main Tabs -->
+            <div class="flex items-center bg-ftu-900/75 p-1 rounded-xl self-start md:self-auto shrink-0">
+                <button onclick="switchMainTab('quiz')" id="main-tab-quiz" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-ftu-700 shadow transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-pen-to-square"></i> Luyện đề trắc nghiệm
+                </button>
+                <button onclick="switchMainTab('summary')" id="main-tab-summary" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-ftu-100 hover:bg-ftu-800 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i> Tóm tắt lý thuyết &amp; Bẫy thi
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+        <!-- ==================== TAB 1: LUYỆN ĐỀ TRẮC NGHIỆM ==================== -->
+        <section id="section-quiz" class="space-y-4 fade-in">
+
+            <!-- Mode & Chapter Filter Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <!-- Chapter Filters -->
+                    <div id="chapter-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                        <button onclick="selectChapter('all')" data-tab="all" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-ftu-700 text-white shadow-sm">
+                            Tất cả (105)
+                        </button>
+                        <button onclick="selectChapter('c1')" data-tab="c1" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Ch.1: Mác–Lênin (40)
+                        </button>
+                        <button onclick="selectChapter('c2')" data-tab="c2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Ch.2: Dân sự VN (25)
+                        </button>
+                        <button onclick="selectChapter('c3')" data-tab="c3" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Ch.3: Công pháp QT (20)
+                        </button>
+                        <button onclick="selectChapter('c4')" data-tab="c4" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Ch.4: Tư pháp QT (20)
+                        </button>
+                    </div>
+
+                    <!-- Mode Switcher -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-xl self-start lg:self-auto shrink-0 border border-slate-200">
+                        <button onclick="setMode('practice')" id="btn-mode-practice" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-ftu-700 text-white shadow-sm transition-all">
+                            <i class="fa-solid fa-bolt mr-1"></i>Ôn tập (Hiện ngay)
+                        </button>
+                        <button onclick="setMode('exam')" id="btn-mode-exam" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+                            <i class="fa-solid fa-stopwatch mr-1"></i>Thi thử (36s/câu)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons & Stats -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="shuffleDeckAndOptions()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-shuffle text-ftu-700"></i> Xáo trộn đề &amp; đáp án
+                        </button>
+                        <button onclick="retryWrongQuestions()" id="btn-retry-wrong" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-rotate-right text-amber-600"></i> Làm lại câu sai (<span id="wrong-badge">0</span>)
+                        </button>
+                        <button onclick="resetCurrentView()" class="px-3.5 py-2 rounded-xl bg-ftu-50 hover:bg-ftu-100 text-ftu-700 border border-ftu-200 text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrows-rotate"></i> Làm mới bài
+                        </button>
+                    </div>
+
+                    <!-- Counters -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                        <span class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <i class="fa-solid fa-check mr-1"></i>Đúng: <strong id="stat-correct">0</strong>
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
+                            <i class="fa-solid fa-xmark mr-1"></i>Sai: <strong id="stat-wrong">0</strong>
+                        </span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                            <i class="fa-regular fa-circle mr-1"></i>Chưa làm: <strong id="stat-unanswered">105</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Exam Timer Bar -->
+                <div id="exam-bar" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-xl bg-ftu-800 text-white shadow-inner">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-ftu-900/70 flex items-center justify-center">
+                            <i class="fa-solid fa-clock text-xl text-ftu-200"></i>
+                        </div>
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-ftu-200 font-semibold">Thời gian làm bài (36 giây / câu)</div>
+                            <div id="exam-timer" class="text-2xl font-extrabold font-mono leading-tight">00:00</div>
+                        </div>
+                    </div>
+                    <button id="btn-submit-exam" onclick="submitExam()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-white text-ftu-700 hover:bg-ftu-50 font-bold text-sm shadow transition-all">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i> Nộp bài &amp; Chấm điểm
+                    </button>
+                </div>
+
+                <!-- Exam Result Banner -->
+                <div id="exam-result" class="hidden p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-col sm:flex-row items-center justify-between gap-4 fade-in">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">Kết quả bài thi thử</div>
+                        <div class="text-3xl font-extrabold mt-1">Điểm số: <span id="res-score" class="text-ftu-700">0.00</span> / 10</div>
+                        <div class="text-sm mt-1">
+                            Đúng <strong id="res-correct">0</strong> / <strong id="res-total">0</strong> câu
+                            • Thời gian: <strong id="res-time">00:00</strong>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                        <button onclick="retryWrongQuestions()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-sm transition-all">
+                            Làm lại câu sai
+                        </button>
+                        <button onclick="resetCurrentView()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-ftu-700 hover:bg-ftu-800 text-white font-semibold text-sm shadow-sm transition-all">
+                            Thi lại đề này
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                        <span>Tiến độ hoàn thành</span>
+                        <span><strong id="progress-done" class="text-ftu-700">0</strong> / <span id="progress-total">105</span> câu (<span id="progress-percent">0%</span>)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="progress-bar" class="bg-ftu-700 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Cards Container -->
+            <div id="quiz-container" class="space-y-4"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Không có câu hỏi nào bị sai!</h3>
+                <p class="text-sm text-slate-600">Bạn chưa trả lời sai câu nào. Hãy chọn một chương khác để tiếp tục luyện tập.</p>
+                <button onclick="selectChapter('all')" class="mt-2 px-5 py-2.5 rounded-xl bg-ftu-700 text-white text-sm font-semibold hover:bg-ftu-800 transition-all">
+                    Quay lại tất cả 105 câu
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: TÓM TẮT LÝ THUYẾT & BẪY THI 4 CHƯƠNG ==================== -->
+        <section id="section-summary" class="hidden space-y-5 fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-ftu-50 text-ftu-700 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Tóm tắt lý thuyết &amp; Bẫy thi 4 chương (PLUH111)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Bám sát slide bài giảng của PGS.TS Ngô Quốc Chiến và pháp luật Việt Nam hiện hành</p>
+                    </div>
+                </div>
+
+                <!-- Summary Grid -->
+                <div class="space-y-6">
+
+                    <!-- CHƯƠNG 1 -->
+                    <div class="rounded-2xl border border-red-200 overflow-hidden">
+                        <div class="bg-ftu-700 text-white px-4 py-3 font-bold text-sm sm:text-base flex items-center justify-between">
+                            <span>Chương 1: Lý luận Mác–Lênin về Nhà nước &amp; Pháp luật</span>
+                            <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">40 câu</span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white text-sm space-y-3">
+                            <div class="overflow-x-auto">
+                                <table class="w-full border-collapse text-left text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-red-50 text-ftu-900">
+                                            <th class="p-2.5 border border-red-100 font-bold w-1/4">Chuyên đề</th>
+                                            <th class="p-2.5 border border-red-100 font-bold">Nội dung trọng tâm &amp; Bẫy thi cần tránh</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Nguồn gốc Nhà nước</td>
+                                            <td class="p-2.5 border border-slate-200">Tư hữu &rarr; phân hóa giai cấp &rarr; mâu thuẫn không thể điều hòa. <strong>3 lần PCLĐXH:</strong> (1) Chăn nuôi tách trồng trọt; (2) Thủ công tách nông nghiệp; (3) Thương nghiệp, thương nhân &amp; tiền tệ.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Bản chất &amp; Hình thức</td>
+                                            <td class="p-2.5 border border-slate-200">Bản chất kép: <strong>Tính giai cấp + Tính xã hội</strong> (<em>Bẫy:</em> không phải lúc nào tính giai cấp cũng nổi trội hơn). Chính thể: Quân chủ (tuyệt đối/hạn chế) &amp; Cộng hòa (tổng thống: Mỹ; đại nghị: Đức; lưỡng tính: Pháp). Cấu trúc: Đơn nhất (VN) vs Liên bang (Mỹ, Ấn Độ, Đức).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Bộ máy NN VN (HP 2013)</td>
+                                            <td class="p-2.5 border border-slate-200"><strong>Quốc hội:</strong> lập hiến, lập pháp (nhiệm kỳ 5 năm). <strong>CTN:</strong> do QH bầu, ban hành Lệnh/Quyết định. <strong>Chính phủ:</strong> cơ quan hành chính cao nhất, hành pháp. <strong>TAND:</strong> duy nhất xét xử (2 cấp sơ/phúc thẩm). <strong>VKSND:</strong> công tố &amp; kiểm sát tư pháp. <strong>HĐND:</strong> dân bầu; <strong>UBND:</strong> do HĐND bầu.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Hệ thống PL &amp; QPPL</td>
+                                            <td class="p-2.5 border border-slate-200"><strong>Civil Law</strong> (luật thành văn) vs <strong>Common Law</strong> (án lệ). VBQPPL cao nhất: Hiến pháp. Bộ trưởng: Thông tư; HĐND: Nghị quyết; Thủ tướng: Quyết định (<em>Bẫy:</em> Chỉ thị không còn là VBQPPL). QPPL gồm <strong>Giả định, Quy định, Chế tài</strong> (không bắt buộc đủ 3 phần trong 1 câu).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">QHPL &amp; VPPL</td>
+                                            <td class="p-2.5 border border-slate-200"><strong>Sự biến pháp lý</strong> (ngoài ý chí: thiên tai, chết tự nhiên) vs <strong>Hành vi pháp lý</strong> (có ý chí). VPPL phải có 4 dấu hiệu (hành vi xác định, trái PL, có lỗi, có năng lực TNPL). 4 chế tài: Hình sự, Hành chính, Dân sự, Kỷ luật.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CHƯƠNG 2 -->
+                    <div class="rounded-2xl border border-emerald-200 overflow-hidden">
+                        <div class="bg-emerald-700 text-white px-4 py-3 font-bold text-sm sm:text-base flex items-center justify-between">
+                            <span>Chương 2: Một số vấn đề cơ bản về Pháp luật Dân sự VN (BLDS 2015)</span>
+                            <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">25 câu</span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white text-sm">
+                            <div class="overflow-x-auto">
+                                <table class="w-full border-collapse text-left text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-emerald-50 text-emerald-900">
+                                            <th class="p-2.5 border border-emerald-100 font-bold w-1/4">Chuyên đề</th>
+                                            <th class="p-2.5 border border-emerald-100 font-bold">Nội dung trọng tâm &amp; Bẫy thi cần tránh</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Đối tượng &amp; Phương pháp</td>
+                                            <td class="p-2.5 border border-slate-200">Đối tượng: <strong>Quan hệ tài sản &amp; Quan hệ nhân thân</strong>. Phương pháp: <strong>Bình đẳng, tự do, tự nguyện cam kết, thỏa thuận</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Chủ thể &amp; NLHVDS</td>
+                                            <td class="p-2.5 border border-slate-200">NLPL cá nhân có từ khi sinh ra. Dưới 6 tuổi: chưa có NLHVDS. 6–dưới 15 / dưới 18: NLHVDS một phần. Mất/hạn chế NLHVDS do <strong>Tòa án</strong> quyết định. <strong>Pháp nhân:</strong> NLPL và NLHV phát sinh đồng thời. <em>Bẫy:</em> <strong>DNTN và chi nhánh</strong> không phải pháp nhân; BLDS 2015 bỏ hộ gia đình/tổ hợp tác là chủ thể độc lập.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Chiếm hữu &amp; Bảo đảm</td>
+                                            <td class="p-2.5 border border-slate-200">Chiếm hữu <strong>ngay tình</strong> (tin mình có quyền) vs không ngay tình. <em>Bẫy (Đ.167):</em> Chủ sở hữu vẫn đòi lại được động sản không đăng ký bị lấy cắp/mất từ người ngay tình. <strong>Cầm cố</strong> (giao tài sản) vs <strong>Thế chấp</strong> (không giao tài sản) vs <strong>Tín chấp</strong> (tổ chức CT-XH bảo đảm bằng uy tín).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Hợp đồng &amp; Thời hiệu</td>
+                                            <td class="p-2.5 border border-slate-200"><strong>Song vụ</strong> (cả 2 bên có nghĩa vụ) vs <strong>Đơn vụ</strong>. Vô hiệu do vi phạm <strong>điều cấm của luật</strong> (Đ.123, không phải "pháp luật"). Vi phạm hình thức vẫn có hiệu lực nếu đã thực hiện ít nhất <strong>2/3 nghĩa vụ</strong> (Đ.129). Thời hiệu do <strong>luật quy định</strong>; Tòa chỉ áp dụng khi <strong>đương sự yêu cầu</strong>.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CHƯƠNG 3 -->
+                    <div class="rounded-2xl border border-blue-200 overflow-hidden">
+                        <div class="bg-blue-700 text-white px-4 py-3 font-bold text-sm sm:text-base flex items-center justify-between">
+                            <span>Chương 3: Công pháp quốc tế (Slide PGS.TS Ngô Quốc Chiến)</span>
+                            <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">20 câu</span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white text-sm space-y-3">
+                            <div class="overflow-x-auto">
+                                <table class="w-full border-collapse text-left text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-blue-50 text-blue-900">
+                                            <th class="p-2.5 border border-blue-100 font-bold w-1/4">Mục theo slide</th>
+                                            <th class="p-2.5 border border-blue-100 font-bold">Kiến thức cốt lõi &amp; Lưu ý tình huống</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">3.1 Khái quát &amp; Đặc trưng</td>
+                                            <td class="p-2.5 border border-slate-200">
+                                                <strong>Chủ thể:</strong> Quốc gia (cơ bản), Tổ chức QT liên chính phủ (hạn chế), Dân tộc đấu tranh tự quyết (đặc biệt).<br>
+                                                <strong>Khách thể:</strong> Lãnh thổ, hành vi, bất tác vi.<br>
+                                                <strong>Hình thành:</strong> Trực tiếp (đàm phán, ký ĐƯQT), Gián tiếp (thừa nhận, gia nhập ĐƯQT), Tập quán QT. <em>Không có cơ quan lập pháp hay cưỡng chế quốc tế.</em><br>
+                                                <strong>3 biện pháp cưỡng chế:</strong> Chính trị, Kinh tế, Quân sự (riêng lẻ hoặc tập thể).<br>
+                                                <strong>Nguồn:</strong> ĐƯQT, Tập quán QT, Nguyên tắc PL chung, Án lệ QT, Học thuyết pháp lý QT. <em>Tuyên bố đơn phương cũng có thể trở thành nguồn</em> (tình huống <strong>Công hàm 14/9/1958</strong>).
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">3.2 Chín (09) nguyên tắc cơ bản</td>
+                                            <td class="p-2.5 border border-slate-200">
+                                                1. Tôn trọng chủ quyền &amp; toàn vẹn lãnh thổ.<br>
+                                                2. Bình đẳng giữa các quốc gia.<br>
+                                                3. Không can thiệp công việc nội bộ (<strong>Tính chất: Tương đối</strong> do vấn đề toàn cầu).<br>
+                                                4. <strong>Pacta sunt servanda</strong> (tự nguyện thực hiện cam kết QT): <em>Không có giới hạn</em>; không viện dẫn luật trong nước để từ chối; cắt đứt ngoại giao không làm ảnh hưởng ĐƯQT (trừ Đ.63 CƯ Viên 1969).<br>
+                                                5. Tôn trọng quyền tự quyết dân tộc (<em>không có giới hạn</em>).<br>
+                                                6. Không phân biệt đối xử (<em>chỉ giới hạn khi khẩn cấp đe dọa tồn vong QG</em>).<br>
+                                                7. Tự do biển cả (UNCLOS 1982: <strong>chỉ ở vùng biển quốc tế</strong>).<br>
+                                                8. Chung sống hòa bình.<br>
+                                                9. <strong>Estoppel:</strong> Phải nhất quán, không bác bỏ thực tế đã thừa nhận (4 điều kiện: người đại diện phát biểu minh bạch; bên nại dựa vào đó hành động/không hành động; gây thiệt hại/bên kia hưởng lợi; liên tục, lâu dài).
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">3.3 CPQT &amp; Luật quốc gia</td>
+                                            <td class="p-2.5 border border-slate-200">Hai phương tiện thực hiện đối nội/đối ngoại. Luật QG ảnh hưởng sự hình thành CPQT; CPQT tác động hoàn thiện luật QG (ví dụ: VN ban hành Luật Bình đẳng giới 2006 &amp; Luật Phòng chống bạo lực gia đình 2006 để thực hiện Công ước CEDAW).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Bẫy Đúng / Sai</td>
+                                            <td class="p-2.5 border border-slate-200"><em>"Các quốc gia chỉ được chọn biện pháp hòa bình tại Điều 33 Hiến chương LHQ"</em> &rarr; <strong>SAI</strong> (các quốc gia có quyền chọn bất kỳ biện pháp hòa bình phù hợp nào).</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CHƯƠNG 4 -->
+                    <div class="rounded-2xl border border-purple-200 overflow-hidden">
+                        <div class="bg-purple-700 text-white px-4 py-3 font-bold text-sm sm:text-base flex items-center justify-between">
+                            <span>Chương 4: Tư pháp quốc tế (Slide PGS.TS Ngô Quốc Chiến)</span>
+                            <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">20 câu</span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white text-sm">
+                            <div class="overflow-x-auto">
+                                <table class="w-full border-collapse text-left text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-purple-50 text-purple-900">
+                                            <th class="p-2.5 border border-purple-100 font-bold w-1/4">Mục theo slide</th>
+                                            <th class="p-2.5 border border-purple-100 font-bold">Kiến thức cốt lõi &amp; Bẫy thi cần tránh</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">4.1 Khái quát &amp; Nguồn luật</td>
+                                            <td class="p-2.5 border border-slate-200">
+                                                <strong>Đối tượng:</strong> QHDS nghĩa rộng có <strong>yếu tố nước ngoài</strong> (3 tiêu chí: chủ thể, sự kiện pháp lý, đối tượng ở nước ngoài).<br>
+                                                <strong>Phương pháp:</strong> <strong>Thực chất</strong> (trực tiếp) vs <strong>Xung đột</strong> (gián tiếp).<br>
+                                                <strong>Nguồn:</strong> ĐƯQT thống nhất nội dung (<em>CISG 1980</em>), ĐƯQT thống nhất xung đột (<em>18 Hiệp định tương trợ tư pháp</em>), Tập quán QT (<em>Incoterms, UCP</em>), Luật QG (Hiến pháp, luật, dưới luật, án lệ).<br>
+                                                <strong>Thứ tự ưu tiên (Đ.665 BLDS 2015):</strong> <strong>Hiến pháp &gt; ĐƯQT &gt; Luật chuyên ngành &gt; Luật chung</strong>.
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">4.2 Chủ thể TPQT</td>
+                                            <td class="p-2.5 border border-slate-200">
+                                                <strong>Người nước ngoài (Đ.3 Luật Quốc tịch 2008):</strong> Là người <strong>không có quốc tịch VN</strong>. <em>Bẫy:</em> Có cả quốc tịch Mỹ và VN vẫn là công dân VN. NLPL/NLHV theo Đ.673 BLDS 2015.<br>
+                                                <strong>Pháp nhân:</strong> Quốc tịch xác định theo nơi thành lập (VN - Đ.676 BLDS 2015), nơi đặt trụ sở/hoạt động chính, hoặc quốc tịch thể nhân quản lý. Miễn trừ tuyệt đối &amp; tương đối cho pháp nhân phi thương mại/nhà nước.
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">4.4 Xung đột PL &amp; Dẫn chiếu</td>
+                                            <td class="p-2.5 border border-slate-200">
+                                                <strong>QPXĐ:</strong> Cấu trúc = <em>Phần phạm vi + Phần hệ thuộc</em>. Phân loại: <strong>1 chiều</strong> (vd Đ.674-3 BLDS 2015) vs <strong>2 chiều</strong> (vd Đ.680-1 BLDS 2015).<br>
+                                                <strong>7 hệ thuộc luật:</strong> Luật nhân thân (quốc tịch/nơi cư trú), quốc tịch pháp nhân, nơi có vật, nơi thực hiện hành vi, luật tòa án, luật do các bên chọn, luật nước người bán.<br>
+                                                <strong>Dẫn chiếu (Đ.668 BLDS 2015):</strong> Cấp độ 1 (phản chí: A&rarr;B&rarr;A), cấp độ 2 (chuyển chí: A&rarr;B&rarr;C). VN chấp nhận cả 1 &amp; 2, <strong>không chấp nhận dẫn chiếu khi các bên chọn luật</strong>.
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 border border-slate-200 font-semibold">Tình huống CISG 1980</td>
+                                            <td class="p-2.5 border border-slate-200">DN VN bán 200.000 tấn phân bón cho DN Trung Quốc không chọn luật &rarr; <strong>Tự động áp dụng CISG 1980</strong> (nếu không thỏa thuận loại trừ) vì cả VN và TQ đều là thành viên.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast Message Box -->
+        <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 fade-in">
+            <i class="fa-solid fa-circle-info text-ftu-300"></i>
+            <span id="toast-text"></span>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8 text-center text-xs text-slate-500">
+        Ôn Thi Pháp Luật Đại Cương (PLUH111 - FTU) • 105 Câu Hỏi Cốt Lõi &amp; Tóm Tắt Bám Sát Slide PGS.TS Ngô Quốc Chiến
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. NGÂN HÀNG 105 CÂU HỎI (40 Ch.1 + 25 Ch.2 + 20 Ch.3 + 20 Ch.4)
+        // =========================================================================
+        const RAW_QUESTIONS = [
+            // ================= CHƯƠNG 1: LÝ LUẬN MÁC - LÊNIN VỀ NN & PL (40 CÂU) =================
+            { id: 1, chapter: 'c1', q: 'Theo quan điểm Mác – Lênin, Nhà nước ra đời vì:', opts: ['Xã hội có mâu thuẫn giai cấp không thể điều hòa được', 'Con người muốn phụ thuộc vào một thủ lĩnh', 'Thượng đế tạo ra để cai trị con người', 'Các cá nhân ký khế ước xã hội'], ans: 0, exp: 'Chế độ tư hữu dẫn đến phân hóa giai cấp; khi mâu thuẫn giai cấp đối kháng không thể tự điều hòa thì Nhà nước ra đời.' },
+            { id: 2, chapter: 'c1', q: 'Hình thái kinh tế – xã hội nào chưa có Nhà nước?', opts: ['Cộng sản nguyên thủy', 'Chiếm hữu nô lệ', 'Phong kiến', 'Tư bản chủ nghĩa'], ans: 0, exp: 'Trong xã hội cộng sản nguyên thủy chưa có tư hữu và chưa có giai cấp nên chưa xuất hiện Nhà nước.' },
+            { id: 3, chapter: 'c1', q: 'Lần phân công lao động xã hội thứ ba đã dẫn đến hệ quả trực tiếp nào?', opts: ['Xuất hiện tầng lớp thương nhân và tiền tệ', 'Chăn nuôi tách khỏi trồng trọt', 'Thủ công nghiệp tách khỏi nông nghiệp', 'Xóa bỏ chế độ tư hữu'], ans: 0, exp: 'Lần 3 là thương nghiệp ra đời, kéo theo tầng lớp thương nhân không trực tiếp sản xuất và sự xuất hiện tiền tệ.' },
+            { id: 4, chapter: 'c1', q: 'Nhà nước do Thượng đế sáng tạo ra là quan điểm của học thuyết nào?', opts: ['Thuyết thần học', 'Thuyết Mác – Lênin', 'Thuyết gia trưởng', 'Thuyết khế ước xã hội'], ans: 0, exp: 'Thuyết thần học cho rằng quyền lực nhà nước có nguồn gốc siêu nhiên từ Thượng đế.' },
+            { id: 5, chapter: 'c1', q: 'Theo quan điểm Mác – Lênin, bản chất của Nhà nước bao gồm:', opts: ['Cả tính giai cấp và tính xã hội', 'Chỉ có tính giai cấp', 'Chỉ có tính xã hội', 'Tính vĩnh cửu bất biến'], ans: 0, exp: 'Mọi Nhà nước đều vừa là công cụ thống trị giai cấp, vừa giải quyết các công việc chung của xã hội.' },
+            { id: 6, chapter: 'c1', q: 'Dấu hiệu đặc trưng CHỈ có ở Nhà nước mà không có ở các tổ chức xã hội khác là:', opts: ['Thực hiện chủ quyền quốc gia', 'Có điều lệ hoạt động riêng', 'Có hội viên và trụ sở', 'Tổ chức hoạt động thiện nguyện'], ans: 0, exp: 'Chỉ Nhà nước mới có chủ quyền quốc gia, ban hành pháp luật và đặt ra các loại thuế bắt buộc.' },
+            { id: 7, chapter: 'c1', q: 'Tổ chức thị tộc trong xã hội cộng sản nguyên thủy phân chia dân cư theo:', opts: ['Quan hệ huyết thống', 'Lãnh thổ hành chính', 'Trình độ học vấn', 'Nghề nghiệp chuyên môn'], ans: 0, exp: 'Thị tộc tập hợp người cùng huyết thống; Nhà nước phân chia dân cư theo đơn vị hành chính – lãnh thổ.' },
+            { id: 8, chapter: 'c1', q: 'Hình thức chính thể quân chủ hạn chế (lập hiến) có đặc điểm:', opts: ['Quốc vương chỉ nắm một phần quyền lực tối cao', 'Quốc vương có quyền lực tuyệt đối vô hạn', 'Quốc vương do nhân dân bầu theo nhiệm kỳ', 'Không có Nghị viện'], ans: 0, exp: 'Bên cạnh nhà vua còn có Hiến pháp và Nghị viện chia sẻ quyền lực tối cao (ví dụ: Anh, Nhật Bản).' },
+            { id: 9, chapter: 'c1', q: 'Hình thức chính thể cộng hòa dân chủ là hình thức cơ quan quyền lực tối cao của Nhà nước do:', opts: ['Nhân dân bầu ra và hoạt động theo chế độ nhiệm kỳ', 'Nhà vua lập ra theo nguyên tắc thế tập', 'Tầng lớp quý tộc chỉ định suốt đời', 'Quân đội bầu ra'], ans: 0, exp: 'Cộng hòa dân chủ đặc trưng bởi bầu cử của nhân dân và hoạt động theo nhiệm kỳ.' },
+            { id: 10, chapter: 'c1', q: 'Quốc gia nào sau đây theo mô hình chính thể Cộng hòa tổng thống?', opts: ['Hoa Kỳ', 'Anh', 'Đức', 'Nhật Bản'], ans: 0, exp: 'Hoa Kỳ là điển hình của cộng hòa tổng thống; Anh và Nhật là quân chủ lập hiến; Đức là cộng hòa đại nghị.' },
+            { id: 11, chapter: 'c1', q: 'Quốc gia nào sau đây có hình thức cấu trúc là Nhà nước liên bang?', opts: ['Ấn Độ', 'Việt Nam', 'Pháp', 'Trung Quốc'], ans: 0, exp: 'Ấn Độ, Mỹ, Đức, Úc là các nhà nước liên bang; Việt Nam, Pháp, Trung Quốc là nhà nước đơn nhất.' },
+            { id: 12, chapter: 'c1', q: 'Hình thức cấu trúc lãnh thổ của nước CHXHCN Việt Nam là:', opts: ['Nhà nước đơn nhất', 'Nhà nước liên bang', 'Nhà nước liên minh', 'Nhà nước tự trị'], ans: 0, exp: 'Việt Nam là nhà nước đơn nhất với một Hiến pháp, một hệ thống pháp luật và một quốc tịch.' },
+            { id: 13, chapter: 'c1', q: 'Kiểu Nhà nước nào thể hiện thuộc tính xã hội sâu sắc nhất?', opts: ['Nhà nước Xã hội chủ nghĩa', 'Nhà nước chủ nô', 'Nhà nước phong kiến', 'Nhà nước tư sản'], ans: 0, exp: 'Nhà nước XHCN là nhà nước của nhân dân, do nhân dân và vì nhân dân.' },
+            { id: 14, chapter: 'c1', q: 'Theo Hiến pháp 2013, cơ quan duy nhất có quyền lập hiến và lập pháp ở Việt Nam là:', opts: ['Quốc hội', 'Chính phủ', 'Chủ tịch nước', 'Tòa án nhân dân tối cao'], ans: 0, exp: 'Quốc hội là cơ quan quyền lực nhà nước cao nhất, thực hiện quyền lập hiến và lập pháp.' },
+            { id: 15, chapter: 'c1', q: 'Cơ quan thường trực của Quốc hội nước CHXHCN Việt Nam là:', opts: ['Ủy ban Thường vụ Quốc hội', 'Chính phủ', 'Hội đồng Dân tộc', 'Văn phòng Quốc hội'], ans: 0, exp: 'Ủy ban Thường vụ Quốc hội hoạt động thường xuyên giữa hai kỳ họp Quốc hội.' },
+            { id: 16, chapter: 'c1', q: 'Trong bộ máy nhà nước Việt Nam, Chính phủ là:', opts: ['Cơ quan hành chính nhà nước cao nhất, cơ quan chấp hành của Quốc hội', 'Cơ quan quyền lực nhà nước cao nhất', 'Cơ quan duy nhất có quyền xét xử', 'Cơ quan thực hành quyền công tố'], ans: 0, exp: 'Theo Điều 94 Hiến pháp 2013, Chính phủ thực hiện quyền hành pháp.' },
+            { id: 17, chapter: 'c1', q: 'Ở Việt Nam hiện nay, Chủ tịch nước được bầu bởi:', opts: ['Quốc hội', 'Cử tri cả nước trực tiếp bầu', 'Chính phủ', 'Tòa án nhân dân tối cao'], ans: 0, exp: 'Điều 87 Hiến pháp 2013: Chủ tịch nước do Quốc hội bầu trong số đại biểu Quốc hội.' },
+            { id: 18, chapter: 'c1', q: 'Quyền thực hành công tố và kiểm sát hoạt động tư pháp thuộc về:', opts: ['Viện kiểm sát nhân dân', 'Tòa án nhân dân', 'Cơ quan Công an', 'Bộ Tư pháp'], ans: 0, exp: 'Điều 107 Hiến pháp 2013 quy định rõ chức năng này của Viện kiểm sát nhân dân.' },
+            { id: 19, chapter: 'c1', q: 'Cơ quan duy nhất thực hiện quyền xét xử của nước CHXHCN Việt Nam là:', opts: ['Tòa án nhân dân', 'Viện kiểm sát nhân dân', 'Quốc hội', 'Chính phủ'], ans: 0, exp: 'Điều 102 Hiến pháp 2013 quy định TAND là cơ quan xét xử, thực hiện quyền tư pháp.' },
+            { id: 20, chapter: 'c1', q: 'Hội đồng nhân dân các cấp là:', opts: ['Cơ quan quyền lực nhà nước ở địa phương do nhân dân địa phương bầu ra', 'Cơ quan hành chính nhà nước ở địa phương', 'Do Chính phủ chỉ định', 'Do UBND cùng cấp bầu ra'], ans: 0, exp: 'HĐND đại diện cho ý chí, nguyện vọng và quyền làm chủ của nhân dân địa phương.' },
+            { id: 21, chapter: 'c1', q: 'Ủy ban nhân dân các cấp là:', opts: ['Cơ quan hành chính nhà nước ở địa phương do HĐND cùng cấp bầu ra', 'Cơ quan quyền lực nhà nước ở địa phương', 'Do nhân dân trực tiếp bầu ra', 'Do Quốc hội bầu ra'], ans: 0, exp: 'UBND là cơ quan chấp hành của HĐND và là cơ quan hành chính nhà nước ở địa phương.' },
+            { id: 22, chapter: 'c1', q: 'Căn cứ vào phạm vi hoạt động chủ yếu, chức năng của Nhà nước gồm:', opts: ['Chức năng đối nội và chức năng đối ngoại', 'Chức năng lập pháp và hành pháp', 'Chức năng kinh tế và xã hội', 'Chức năng công tố và xét xử'], ans: 0, exp: 'Chức năng đối nội là cơ sở quyết định đối ngoại.' },
+            { id: 23, chapter: 'c1', q: 'Ba thuộc tính cơ bản của Pháp luật là:', opts: ['Tính quy phạm phổ biến; tính xác định chặt chẽ về hình thức; tính bảo đảm bằng cưỡng chế nhà nước', 'Tính tự nguyện; tính đạo đức; tính linh hoạt', 'Tính giai cấp; tính xã hội; tính vĩnh cửu', 'Tính bí mật; tính cục bộ; tính bắt buộc'], ans: 0, exp: 'Đây là 3 thuộc tính giúp phân biệt Pháp luật với các quy phạm xã hội khác.' },
+            { id: 24, chapter: 'c1', q: 'Điểm khác biệt cơ bản giữa pháp luật và đạo đức là:', opts: ['Pháp luật mang tính bắt buộc chung và được bảo đảm bằng cưỡng chế nhà nước', 'Đạo đức không điều chỉnh hành vi con người', 'Pháp luật không phải là quy tắc xử sự', 'Đạo đức luôn được viết thành văn bản'], ans: 0, exp: 'Vi phạm pháp luật bị áp dụng chế tài nhà nước; vi phạm đạo đức bị lên án bởi lương tâm/dư luận.' },
+            { id: 25, chapter: 'c1', q: 'Nguồn cơ bản của hệ thống pháp luật Civil Law (Châu Âu lục địa) là:', opts: ['Văn bản quy phạm pháp luật (luật thành văn)', 'Án lệ', 'Học thuyết tôn giáo', 'Ước lệ nội bộ'], ans: 0, exp: 'Civil Law coi trọng văn bản pháp điển hóa; Common Law coi trọng án lệ.' },
+            { id: 26, chapter: 'c1', q: 'Nguồn cơ bản của hệ thống pháp luật Common Law (Anh – Mỹ) là:', opts: ['Án lệ (tiền lệ pháp)', 'Văn bản pháp điển hóa', 'Tục lệ gia đình', 'Nghị định hành chính'], ans: 0, exp: 'Common Law phát triển chủ yếu từ hệ thống án lệ (case law).' },
+            { id: 27, chapter: 'c1', q: 'Hệ thống pháp luật được xây dựng dựa trên nền tảng học thuyết Mác – Lênin là:', opts: ['Hệ thống Socialist Law', 'Hệ thống Common Law', 'Hệ thống Civil Law', 'Hệ thống Islamic Law'], ans: 0, exp: 'Socialist Law là hệ thống pháp luật xã hội chủ nghĩa.' },
+            { id: 28, chapter: 'c1', q: 'Hình thức pháp luật chủ yếu ở Việt Nam hiện nay là:', opts: ['Văn bản quy phạm pháp luật', 'Tập quán pháp', 'Tiền lệ pháp', 'Học lý'], ans: 0, exp: 'VBQPPL là hình thức chủ yếu (bên cạnh việc công nhận án lệ và tập quán pháp làm nguồn bổ trợ).' },
+            { id: 29, chapter: 'c1', q: 'Văn bản quy phạm pháp luật có giá trị pháp lý cao nhất ở Việt Nam là:', opts: ['Hiến pháp', 'Bộ luật', 'Nghị định', 'Lệnh'], ans: 0, exp: 'Hiến pháp 2013 là đạo luật cơ bản có hiệu lực pháp lý cao nhất.' },
+            { id: 30, chapter: 'c1', q: 'Theo Luật Ban hành VBQPPL 2015, Chủ tịch nước ban hành loại văn bản nào?', opts: ['Lệnh, Quyết định', 'Luật, Nghị quyết', 'Nghị định', 'Thông tư'], ans: 0, exp: 'Chủ tịch nước ban hành Lệnh, Quyết định; Quốc hội ban hành Hiến pháp, Luật, Nghị quyết.' },
+            { id: 31, chapter: 'c1', q: 'Theo Luật Ban hành VBQPPL 2015, Bộ trưởng ban hành loại VBQPPL nào?', opts: ['Thông tư', 'Nghị định', 'Chỉ thị', 'Pháp lệnh'], ans: 0, exp: 'Bộ trưởng, Thủ trưởng cơ quan ngang Bộ ban hành Thông tư.' },
+            { id: 32, chapter: 'c1', q: 'Hội đồng nhân dân các cấp có thẩm quyền ban hành loại VBQPPL nào?', opts: ['Nghị quyết', 'Quyết định', 'Thông tư', 'Chỉ thị'], ans: 0, exp: 'HĐND các cấp ban hành Nghị quyết; UBND cùng cấp ban hành Quyết định.' },
+            { id: 33, chapter: 'c1', q: 'Cơ cấu logic của một quy phạm pháp luật đầy đủ gồm 3 bộ phận:', opts: ['Giả định, Quy định, Chế tài', 'Chủ thể, Khách thể, Nội dung', 'Mặt khách quan, Mặt chủ quan, Lỗi', 'Mở đầu, Nội dung, Kết luận'], ans: 0, exp: 'Một điều luật thực tế không bắt buộc phải chứa đủ cả 3 bộ phận.' },
+            { id: 34, chapter: 'c1', q: 'Bộ phận Giả định trong quy phạm pháp luật nêu lên:', opts: ['Hoàn cảnh, tình huống, điều kiện áp dụng QPPL', 'Cách xử sự mà Nhà nước yêu cầu', 'Hậu quả bất lợi khi vi phạm', 'Tên cơ quan xét xử'], ans: 0, exp: 'Giả định trả lời câu hỏi: Ai? Khi nào? Trong hoàn cảnh nào?' },
+            { id: 35, chapter: 'c1', q: 'Quy phạm "Nghiêm cấm phân biệt đối xử về giới" chỉ có bộ phận:', opts: ['Quy định', 'Giả định', 'Chế tài', 'Giả định và chế tài'], ans: 0, exp: 'Câu này trực tiếp nêu lên quy tắc xử sự cấm đoán (bộ phận Quy định).' },
+            { id: 36, chapter: 'c1', q: '"Năng lực pháp luật" là điều kiện ... còn "Năng lực hành vi" là điều kiện ... để chủ thể tự tham gia QHPL:', opts: ['Cần / Đủ', 'Đủ / Cần', 'Phụ / Chính', 'Không bắt buộc'], ans: 0, exp: 'Có NLPL là tiền đề (cần); có NLHV mới tự mình thực hiện quyền, nghĩa vụ (đủ).' },
+            { id: 37, chapter: 'c1', q: 'Sự biến pháp lý là:', opts: ['Sự việc xảy ra ngoài ý chí của con người (thiên tai, cái chết tự nhiên)', 'Hành động cố ý của con người', 'Sự thay đổi của hiến pháp', 'Quyết định của tòa án'], ans: 0, exp: 'Sự biến pháp lý độc lập với ý chí con người nhưng làm phát sinh, thay đổi, chấm dứt QHPL.' },
+            { id: 38, chapter: 'c1', q: 'Việc ký kết hợp đồng mua bán hàng hóa là loại sự kiện pháp lý nào?', opts: ['Hành vi pháp lý hợp pháp', 'Sự biến pháp lý', 'Vi phạm pháp luật', 'Sự kiện ngẫu nhiên'], ans: 0, exp: 'Hành vi pháp lý hợp pháp là xử sự có ý chí phù hợp với pháp luật.' },
+            { id: 39, chapter: 'c1', q: 'Bốn loại chế tài pháp lý cơ bản ở Việt Nam là:', opts: ['Hình sự, Hành chính, Dân sự, Kỷ luật', 'Hình sự, Đạo đức, Tôn giáo, Dân sự', 'Hành chính, Kinh tế, Quân sự, Kỷ luật', 'Phạt tiền, Cảnh cáo, Phê bình, Kiểm điểm'], ans: 0, exp: 'Tương ứng với 4 loại vi phạm pháp luật.' },
+            { id: 40, chapter: 'c1', q: 'Theo BLHS 2015 (sửa đổi 2017), trách nhiệm hình sự được áp dụng đối với:', opts: ['Cá nhân và pháp nhân thương mại phạm tội', 'Chỉ cá nhân', 'Chỉ doanh nghiệp nhà nước', 'Chỉ người đủ 18 tuổi'], ans: 0, exp: 'BLHS 2015 bổ sung trách nhiệm hình sự của pháp nhân thương mại.' },
+
+            // ================= CHƯƠNG 2: PHÁP LUẬT DÂN SỰ VN (25 CÂU) =================
+            { id: 41, chapter: 'c2', q: 'Đối tượng điều chỉnh của pháp luật dân sự Việt Nam là:', opts: ['Quan hệ tài sản và quan hệ nhân thân', 'Chỉ quan hệ tài sản', 'Chỉ quan hệ nhân thân', 'Quan hệ hành chính'], ans: 0, exp: 'BLDS 2015 điều chỉnh các quan hệ tài sản và nhân thân hình thành trên cơ sở bình đẳng.' },
+            { id: 42, chapter: 'c2', q: 'Phương pháp điều chỉnh đặc trưng của pháp luật dân sự là:', opts: ['Bình đẳng, tự do, tự nguyện cam kết, thỏa thuận', 'Mệnh lệnh – phục tùng', 'Quyền uy nhà nước', 'Cưỡng chế hình sự'], ans: 0, exp: 'Các chủ thể đều bình đẳng về địa vị pháp lý.' },
+            { id: 43, chapter: 'c2', q: 'Năng lực pháp luật dân sự của cá nhân có từ khi nào?', opts: ['Từ khi sinh ra và chấm dứt khi chết', 'Từ khi đủ 18 tuổi', 'Từ khi đủ 15 tuổi', 'Từ khi đăng ký kết hôn'], ans: 0, exp: 'Theo Điều 16 BLDS 2015.' },
+            { id: 44, chapter: 'c2', q: 'Trẻ em dưới 6 tuổi thuộc nhóm:', opts: ['Chưa có năng lực hành vi dân sự', 'Có NLHVDS một phần', 'Đầy đủ NLHVDS', 'Hạn chế NLHVDS'], ans: 0, exp: 'Giao dịch của người chưa đủ 6 tuổi do người đại diện theo pháp luật xác lập, thực hiện.' },
+            { id: 45, chapter: 'c2', q: 'Cá nhân từ đủ 6 tuổi đến dưới 15 tuổi thuộc nhóm:', opts: ['Có năng lực hành vi dân sự một phần (chưa đầy đủ)', 'Chưa có NLHVDS', 'Đầy đủ NLHVDS', 'Mất NLHVDS'], ans: 0, exp: 'Phải được người đại diện đồng ý trừ giao dịch phục vụ nhu cầu sinh hoạt hằng ngày phù hợp lứa tuổi.' },
+            { id: 46, chapter: 'c2', q: 'Cơ quan có thẩm quyền tuyên bố một cá nhân mất hoặc hạn chế năng lực hành vi dân sự là:', opts: ['Tòa án nhân dân', 'Viện kiểm sát nhân dân', 'UBND cấp tỉnh', 'Bộ Y tế'], ans: 0, exp: 'Theo Điều 22 và Điều 24 BLDS 2015.' },
+            { id: 47, chapter: 'c2', q: 'Năng lực pháp luật dân sự và năng lực hành vi dân sự của pháp nhân:', opts: ['Xuất hiện đồng thời khi pháp nhân được thành lập hợp pháp', 'NLPL xuất hiện trước', 'NLHV xuất hiện trước', 'Tùy thuộc vào vốn điều lệ'], ans: 0, exp: 'Khác với cá nhân, hai năng lực này của pháp nhân phát sinh cùng lúc.' },
+            { id: 48, chapter: 'c2', q: 'Tổ chức nào sau đây KHÔNG phải là pháp nhân?', opts: ['Doanh nghiệp tư nhân và chi nhánh công ty', 'Công ty TNHH', 'Công ty cổ phần', 'UBND các cấp'], ans: 0, exp: 'DNTN không có tài sản độc lập tách bạch; chi nhánh là đơn vị phụ thuộc của pháp nhân.' },
+            { id: 49, chapter: 'c2', q: 'Theo BLDS 2015, đại diện theo ủy quyền được xác lập trên cơ sở:', opts: ['Sự thỏa thuận ủy quyền giữa các bên', 'Quy định bắt buộc của luật', 'Chỉ định của UBND xã', 'Quan hệ huyết thống'], ans: 0, exp: 'Phân biệt với đại diện theo pháp luật.' },
+            { id: 50, chapter: 'c2', q: 'Đại diện theo pháp luật của con chưa thành niên thông thường là:', opts: ['Cha, mẹ', 'Anh, chị ruột', 'Thầy, cô giáo', 'UBND xã'], ans: 0, exp: 'Theo quy định của BLDS 2015 và Luật Hôn nhân & Gia đình.' },
+            { id: 51, chapter: 'c2', q: 'A cho B mượn xe đạp, B lừa bán cho C công khai, đúng giá, C tin B là chủ sở hữu. Việc chiếm hữu của C là:', opts: ['Chiếm hữu không có căn cứ pháp luật nhưng ngay tình', 'Chiếm hữu có căn cứ pháp luật', 'Chiếm hữu không có căn cứ và không ngay tình', 'Chiếm hữu hợp pháp'], ans: 0, exp: 'C không biết và không thể biết việc B không có quyền định đoạt tài sản.' },
+            { id: 52, chapter: 'c2', q: 'Anh A mua laptop cũ từ B (không biết B ăn cắp của C), mua bán công khai đúng giá. Khi C phát hiện đòi lại theo BLDS 2015:', opts: ['Anh A phải trả lại laptop cho C', 'Anh A không phải trả lại', 'C phải trả tiền mua cho A', 'Tòa chia đôi tài sản'], ans: 0, exp: 'Điều 167 BLDS 2015: Chủ sở hữu có quyền đòi lại động sản không đăng ký bị lấy cắp/mất từ người ngay tình.' },
+            { id: 53, chapter: 'c2', q: 'Quyền sở hữu tài sản bao gồm 3 quyền năng là:', opts: ['Chiếm hữu, sử dụng, định đoạt', 'Mua, bán, cho thuê', 'Thế chấp, cầm cố, bảo lãnh', 'Khởi kiện, khiếu nại, tố cáo'], ans: 0, exp: 'Điều 158 BLDS 2015.' },
+            { id: 54, chapter: 'c2', q: 'Theo BLDS 2015, hợp đồng song vụ là:', opts: ['Hợp đồng mà mỗi bên đều có nghĩa vụ đối với nhau', 'Hợp đồng chỉ có một bên có nghĩa vụ', 'Hợp đồng có hai bên trở lên', 'Hợp đồng phải công chứng'], ans: 0, exp: 'Điều 402 BLDS 2015.' },
+            { id: 55, chapter: 'c2', q: 'Hợp đồng tặng cho tài sản không kèm điều kiện là ví dụ điển hình của:', opts: ['Hợp đồng đơn vụ', 'Hợp đồng song vụ', 'Hợp đồng vì lợi ích người thứ ba', 'Hợp đồng vô hiệu'], ans: 0, exp: 'Chỉ có bên tặng cho có nghĩa vụ giao tài sản, bên nhận không phải thực hiện nghĩa vụ đối ứng.' },
+            { id: 56, chapter: 'c2', q: 'Hợp đồng mua bán tài sản khác với hợp đồng thuê, mượn ở chỗ:', opts: ['Có chuyển giao quyền sở hữu', 'Có chuyển giao quyền chiếm hữu', 'Có chuyển giao quyền sử dụng', 'Có lập thành văn bản'], ans: 0, exp: 'Thuê/mượn chỉ chuyển giao quyền chiếm hữu, sử dụng tạm thời.' },
+            { id: 57, chapter: 'c2', q: 'Theo Điều 123 BLDS 2015, hợp đồng dân sự vô hiệu khi nội dung vi phạm:', opts: ['Điều cấm của luật', 'Điều cấm của nghị định', 'Quy định nội bộ công ty', 'Tập quán địa phương'], ans: 0, exp: 'BLDS 2015 thu hẹp từ "điều cấm của pháp luật" xuống "điều cấm của luật".' },
+            { id: 58, chapter: 'c2', q: 'Giao dịch vi phạm hình thức công chứng/chứng thực vẫn có thể được Tòa công nhận hiệu lực nếu:', opts: ['Một hoặc các bên đã thực hiện ít nhất 2/3 nghĩa vụ', 'Đã có 2 người làm chứng', 'Đã ký tay trên giấy', 'Hai bên là người thân'], ans: 0, exp: 'Theo khoản 2 Điều 129 BLDS 2015.' },
+            { id: 59, chapter: 'c2', q: 'Khi chuyển giao quyền yêu cầu dân sự, bên có quyền:', opts: ['Không cần sự đồng ý của bên có nghĩa vụ nhưng phải thông báo bằng văn bản', 'Bắt buộc bên có nghĩa vụ đồng ý', 'Không cần thông báo gì', 'Phải xin phép Tòa án'], ans: 0, exp: 'Điều 365 BLDS 2015.' },
+            { id: 60, chapter: 'c2', q: 'Theo BLDS 2015, thời hiệu là thời hạn:', opts: ['Do luật quy định', 'Do các bên tự thỏa thuận', 'Do Tòa án ấn định', 'Do tập quán quy định'], ans: 0, exp: 'Điều 149 BLDS 2015.' },
+            { id: 61, chapter: 'c2', q: 'Quyền viện dẫn áp dụng thời hiệu trong vụ án dân sự thuộc về:', opts: ['Các bên đương sự', 'Tòa án tự động áp dụng', 'Viện kiểm sát', 'Thư ký phiên tòa'], ans: 0, exp: 'Tòa án chỉ áp dụng thời hiệu khi có yêu cầu của một bên hoặc các bên trước khi ra bản án sơ thẩm.' },
+            { id: 62, chapter: 'c2', q: 'Người lập di chúc khi còn sống có quyền sửa đổi, bổ sung, hủy bỏ di chúc không?', opts: ['Có, vào bất cứ lúc nào', 'Không nếu đã công chứng', 'Chỉ khi người thừa kế đồng ý', 'Chỉ khi Tòa án cho phép'], ans: 0, exp: 'Điều 640 BLDS 2015.' },
+            { id: 63, chapter: 'c2', q: 'Hàng thừa kế thứ nhất theo pháp luật bao gồm:', opts: ['Vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi', 'Ông bà nội ngoại, anh chị em ruột', 'Cô, dì, chú, bác ruột', 'Chỉ vợ và con trai trưởng'], ans: 0, exp: 'Điều 651 BLDS 2015.' },
+            { id: 64, chapter: 'c2', q: 'Nhận định nào sau đây là SAI về thừa kế theo BLDS 2015?', opts: ['Tổ chức không được quyền hưởng di sản thừa kế', 'Di sản không có người thừa kế thuộc về Nhà nước', 'Người giả mạo di chúc không được hưởng di sản', 'Tổ chức có thể hưởng di sản theo di chúc'], ans: 0, exp: 'Tổ chức không hưởng thừa kế theo pháp luật nhưng vẫn được hưởng thừa kế theo di chúc.' },
+            { id: 65, chapter: 'c2', q: 'Biện pháp bảo đảm thực hiện nghĩa vụ bằng UY TÍN của tổ chức chính trị – xã hội ở cơ sở là:', opts: ['Tín chấp', 'Bảo lãnh', 'Cầm cố', 'Thế chấp'], ans: 0, exp: 'Điều 344 BLDS 2015.' },
+
+            // ================= CHƯƠNG 3: CÔNG PHÁP QUỐC TẾ (20 CÂU - SLIDE NGÔ QUỐC CHIẾN) =================
+            { id: 66, chapter: 'c3', q: 'Trong Công pháp quốc tế, Quốc gia là:', opts: ['Chủ thể cơ bản', 'Chủ thể hạn chế', 'Chủ thể đặc biệt', 'Chủ thể tuyệt đối'], ans: 0, exp: 'Theo slide thầy Ngô Quốc Chiến: Quốc gia tham gia hầu hết các quan hệ CPQT và có quy chế chủ thể đầy đủ.' },
+            { id: 67, chapter: 'c3', q: 'Trong Công pháp quốc tế, Tổ chức quốc tế liên chính phủ là:', opts: ['Chủ thể hạn chế', 'Chủ thể cơ bản', 'Chủ thể đặc biệt', 'Không phải chủ thể'], ans: 0, exp: 'Quyền năng chủ thể của tổ chức quốc tế liên chính phủ do các quốc gia thành viên trao cho trong điều lệ.' },
+            { id: 68, chapter: 'c3', q: 'Các dân tộc đang đấu tranh giành quyền tự quyết trong CPQT là:', opts: ['Chủ thể đặc biệt', 'Chủ thể cơ bản', 'Chủ thể hạn chế', 'Không phải chủ thể'], ans: 0, exp: 'Họ đang đấu tranh để thành lập quốc gia độc lập có chủ quyền.' },
+            { id: 69, chapter: 'c3', q: 'Khách thể của Công pháp quốc tế theo slide bài giảng bao gồm:', opts: ['Lãnh thổ, hành vi và bất tác vi', 'Chỉ lãnh thổ quốc gia', 'Chỉ tài sản thương mại', 'Chỉ hợp đồng quốc tế'], ans: 0, exp: 'Gồm: Lãnh thổ (trong và sau chiến tranh), hành vi và bất tác vi.' },
+            { id: 70, chapter: 'c3', q: 'Biện pháp TRỰC TIẾP hình thành nên các quy phạm Công pháp quốc tế là:', opts: ['Các quốc gia đàm phán ký kết Điều ước quốc tế', 'Các quốc gia tự nguyện gia nhập ĐƯQT có sẵn', 'Thừa nhận tập quán cũ', 'Do Nghị viện thế giới ban hành'], ans: 0, exp: 'Biện pháp trực tiếp là đàm phán ký kết ĐƯQT; gián tiếp là thừa nhận hoặc gia nhập ĐƯQT.' },
+            { id: 71, chapter: 'c3', q: 'Hiện nay, trong Công pháp quốc tế có cơ quan lập pháp quốc tế hay không?', opts: ['Không có cơ quan lập pháp quốc tế', 'Có Nghị viện toàn cầu do LHQ lập', 'Có Quốc hội châu Âu quyết định cho cả thế giới', 'Có Tòa án Công lý làm luật'], ans: 0, exp: 'CPQT ra đời từ sự thỏa thuận bình đẳng giữa các quốc gia, không có cơ quan lập pháp đứng trên quốc gia.' },
+            { id: 72, chapter: 'c3', q: 'Ba biện pháp cưỡng chế của Công pháp quốc tế bao gồm:', opts: ['Biện pháp chính trị, biện pháp kinh tế và biện pháp quân sự', 'Phạt tiền, phạt tù và tử hình', 'Cảnh cáo, khiển trách và cách chức', 'Khởi kiện tại tòa án huyện'], ans: 0, exp: 'Chủ thể bị hại có thể thực hiện riêng lẻ hoặc tập thể trên cơ sở cam kết quốc tế phù hợp.' },
+            { id: 73, chapter: 'c3', q: 'Nguồn luật của Công pháp quốc tế bao gồm:', opts: ['Điều ước QT, tập quán QT, nguyên tắc pháp luật chung, án lệ QT và học thuyết pháp lý QT', 'Chỉ duy nhất Hiến chương LHQ', 'Chỉ pháp luật quốc gia', 'Chỉ các hiệp định song phương'], ans: 0, exp: 'Tương ứng nội dung mục 3.1.2 trong slide thầy Ngô Quốc Chiến.' },
+            { id: 74, chapter: 'c3', q: 'Liên quan đến tình huống Công hàm 14/9/1958, tuyên bố đơn phương của một quốc gia:', opts: ['Cũng có thể trở thành nguồn luật của Công pháp quốc tế', 'Không bao giờ có giá trị pháp lý', 'Luôn thay thế được Hiến chương LHQ', 'Chỉ có giá trị trong phạm vi nội bộ'], ans: 0, exp: 'Theo phần giải quyết tình huống mở đầu Chương 3 của thầy Ngô Quốc Chiến.' },
+            { id: 75, chapter: 'c3', q: 'Nguyên tắc "Không can thiệp vào công việc nội bộ của nhau" (Đ.7-2 Hiến chương LHQ) có tính chất:', opts: ['Tương đối, do các vấn đề toàn cầu', 'Tuyệt đối trong mọi hoàn cảnh', 'Không có giá trị ràng buộc', 'Chỉ áp dụng cho nước nhỏ'], ans: 0, exp: 'Slide thầy Ngô Quốc Chiến nhấn mạnh tính chất TƯƠNG ĐỐI của nguyên tắc này.' },
+            { id: 76, chapter: 'c3', q: 'Nguyên tắc Pacta sunt servanda (tự nguyện thực hiện cam kết quốc tế) yêu cầu:', opts: ['Không được viện dẫn quy định pháp luật trong nước để từ chối thực hiện nghĩa vụ ĐƯQT', 'Được ưu tiên luật trong nước nếu thấy có lợi', 'Có thể tùy ý hủy bỏ điều ước', 'Phải xin phép Tòa án nước khác'], ans: 0, exp: 'Nguyên tắc này có giới hạn là KHÔNG (phải thực hiện thiện chí, trung thực và đầy đủ).' },
+            { id: 77, chapter: 'c3', q: 'Theo Điều 63 Công ước Viên 1969, việc cắt đứt quan hệ ngoại giao hay lãnh sự giữa các nước thành viên:', opts: ['Không làm ảnh hưởng đến quan hệ pháp lý phát sinh từ ĐƯQT (trừ khi quan hệ đó cần thiết để thực hiện ĐƯ)', 'Tự động chấm dứt mọi ĐƯQT giữa hai nước', 'Làm vô hiệu hóa Hiến chương LHQ', 'Tự động dẫn đến chiến tranh'], ans: 0, exp: 'Kiến thức trực tiếp từ slide 3.2.4 về nguyên tắc Pacta sunt servanda.' },
+            { id: 78, chapter: 'c3', q: 'Nguyên tắc "Không phân biệt đối xử" trong Công pháp quốc tế chỉ có thể bị giới hạn khi:', opts: ['Trường hợp khẩn cấp đe dọa đến sự tồn vong của một quốc gia', 'Khi có tranh chấp thương mại nhỏ', 'Khi thay đổi chính phủ mới', 'Không bao giờ bị giới hạn'], ans: 0, exp: 'Theo Điều 2-1, 3 và 26 ICCPR 1966 trong slide thầy Ngô Quốc Chiến.' },
+            { id: 79, chapter: 'c3', q: 'Nguyên tắc "Tự do biển cả" theo Công ước Luật Biển năm 1982 được hiểu là:', opts: ['Tự do đi lại, bay, đánh cá, đặt dây cáp ở VÙNG BIỂN QUỐC TẾ', 'Tự do khai thác kinh tế ở mọi vùng biển', 'Tự do xây dựng đảo nhân tạo trong lãnh hải nước khác', 'Mở đường lưu thông ra biển cho nước không có biển'], ans: 0, exp: 'Câu hỏi trắc nghiệm gốc trong slide Chương 3: lưu ý sự tự do này CHỈ giới hạn ở vùng biển quốc tế.' },
+            { id: 80, chapter: 'c3', q: 'Nguyên tắc Estoppel trong Công pháp quốc tế đòi hỏi:', opts: ['Quốc gia phải nhất quán trong ứng xử và không được bác bỏ thực tế đã chính mình thừa nhận trước đó', 'Quốc gia có quyền thay đổi tuyên bố bất kỳ lúc nào', 'Mọi tranh chấp phải giải quyết bằng vũ lực', 'Quốc gia giàu có quyền áp đặt nước nghèo'], ans: 0, exp: 'Nội dung mục 3.2.9 trong slide bài giảng.' },
+            { id: 81, chapter: 'c3', q: 'Một trong 4 điều kiện để áp dụng nguyên tắc Estoppel là:', opts: ['Tuyên bố hoặc hoạt động phải do người/cơ quan đại diện quốc gia phát biểu minh bạch, liên tục và lâu dài', 'Phải được Quốc hội nước khác phê chuẩn', 'Phải đăng trên báo điện tử ít nhất 3 ngày', 'Phải được Hội đồng Bảo an LHQ chấp thuận'], ans: 0, exp: 'Ngoài ra bên nại phải chứng minh đã dựa vào đó mà hành động/không hành động và chịu thiệt hại (hoặc bên kia hưởng lợi).' },
+            { id: 82, chapter: 'c3', q: 'Khẳng định: "Các quốc gia có nghĩa vụ giải quyết tranh chấp quốc tế bằng biện pháp hòa bình và CHỈ được chọn biện pháp tại Điều 33 Hiến chương LHQ" là:', opts: ['Sai', 'Đúng', 'Đúng với các nước thành viên LHQ', 'Chỉ đúng với tranh chấp biển đảo'], ans: 0, exp: 'Câu hỏi Đúng/Sai gốc trong slide Chương 3 của thầy Ngô Quốc Chiến.' },
+            { id: 83, chapter: 'c3', q: 'Việc Việt Nam ban hành Luật Bình đẳng giới 2006 và Luật Phòng chống bạo lực gia đình 2006 là ví dụ về:', opts: ['Công pháp quốc tế tác động, hoàn thiện pháp luật quốc gia', 'Luật quốc gia phủ nhận Công pháp quốc tế', 'Pháp luật quốc gia đứng trên ĐƯQT', 'Áp dụng tương tự pháp luật'], ans: 0, exp: 'Ví dụ minh họa trực tiếp trong slide mục 3.3.' },
+            { id: 84, chapter: 'c3', q: 'Nguyên tắc "Tôn trọng quyền tự quyết của các dân tộc" (Self-determination) có giới hạn không?', opts: ['Không có giới hạn', 'Có giới hạn về kinh tế', 'Chỉ áp dụng cho nước có biển', 'Chỉ áp dụng khi nước lớn đồng ý'], ans: 0, exp: 'Theo slide 3.2.5: Giới hạn = Không.' },
+            { id: 85, chapter: 'c3', q: 'Việc phân định biên giới giữa Việt Nam – Trung Quốc chịu sự điều chỉnh của:', opts: ['Cả Công pháp quốc tế và pháp luật của từng quốc gia liên quan', 'Chỉ Công pháp quốc tế', 'Chỉ pháp luật Việt Nam', 'Chỉ Tư pháp quốc tế'], ans: 0, exp: 'Câu hỏi số 3 phần giải quyết tình huống mở đầu slide Chương 3.' },
+
+            // ================= CHƯƠNG 4: TƯ PHÁP QUỐC TẾ (20 CÂU - SLIDE NGÔ QUỐC CHIẾN) =================
+            { id: 86, chapter: 'c4', q: 'Đối tượng điều chỉnh của Tư pháp quốc tế là:', opts: ['Quan hệ dân sự (theo nghĩa rộng) có yếu tố nước ngoài', 'Quan hệ chính trị giữa các quốc gia', 'Quan hệ hành chính nội bộ', 'Tội phạm quốc tế'], ans: 0, exp: 'Phát sinh giữa các chủ thể tư và mang yếu tố nước ngoài.' },
+            { id: 87, chapter: 'c4', q: 'Quan hệ dân sự được coi là có yếu tố nước ngoài khi:', opts: ['Chủ thể là người nước ngoài; sự kiện pháp lý ở nước ngoài; hoặc đối tượng ở nước ngoài', 'Chỉ cần các bên dùng ngoại tệ', 'Chỉ cần hợp đồng viết bằng tiếng Anh', 'Chỉ cần tranh chấp do Tòa nước ngoài xử'], ans: 0, exp: '3 tiêu chí xác định yếu tố nước ngoài theo slide 4.1.1 và Đ.663 BLDS 2015.' },
+            { id: 88, chapter: 'c4', q: 'Hai phương pháp điều chỉnh của Tư pháp quốc tế là:', opts: ['Phương pháp thực chất (trực tiếp) và phương pháp xung đột (gián tiếp)', 'Phương pháp mệnh lệnh và thuyết phục', 'Chỉ phương pháp xung đột', 'Phương pháp hành chính và hình sự'], ans: 0, exp: 'Quy phạm thực chất trực tiếp giải quyết quyền/nghĩa vụ; quy phạm xung đột chỉ dẫn đến luật áp dụng.' },
+            { id: 89, chapter: 'c4', q: 'Công ước Viên năm 1980 (CISG) là ví dụ điển hình của loại nguồn nào trong TPQT?', opts: ['Điều ước quốc tế thống nhất luật nội dung', 'Điều ước quốc tế thống nhất luật xung đột', 'Tập quán quốc tế', 'Án lệ quốc gia'], ans: 0, exp: '18 Hiệp định tương trợ tư pháp song phương của VN là ví dụ ĐƯQT thống nhất luật xung đột.' },
+            { id: 90, chapter: 'c4', q: 'Incoterms và UCP trong thương mại quốc tế thuộc loại nguồn nào của Tư pháp quốc tế?', opts: ['Tập quán quốc tế', 'Điều ước quốc tế', 'Luật quốc gia', 'Án lệ quốc tế'], ans: 0, exp: 'Được áp dụng khi các bên thỏa thuận, luật QG không quy định và không trái nguyên tắc cơ bản của PL Việt Nam.' },
+            { id: 91, chapter: 'c4', q: 'Thứ tự ưu tiên áp dụng nguồn luật của Tư pháp quốc tế tại Việt Nam là:', opts: ['Hiến pháp > Điều ước quốc tế > Luật chuyên ngành > Luật chung', 'Luật chung > Luật chuyên ngành > ĐƯQT > Hiến pháp', 'ĐƯQT > Hiến pháp > Luật chung', 'Luật chuyên ngành > ĐƯQT > Hiến pháp'], ans: 0, exp: 'Theo slide 4.1.3 (Đ.3 Luật ĐƯQT 2016 và Đ.665-2 BLDS 2015).' },
+            { id: 92, chapter: 'c4', q: 'Theo Điều 3 Luật Quốc tịch 2008 (câu hỏi trắc nghiệm gốc slide Ch.4), "Người nước ngoài" là:', opts: ['Người không có quốc tịch Việt Nam', 'Người mang quốc tịch nước ngoài', 'Người có cả quốc tịch Mỹ và Việt Nam', 'Người sinh sống ở nước ngoài'], ans: 0, exp: 'Vì vậy một người có cả quốc tịch Mỹ và VN vẫn được coi là công dân Việt Nam, không phải người nước ngoài.' },
+            { id: 93, chapter: 'c4', q: 'Theo Điều 673 BLDS 2015, năng lực pháp luật dân sự của người nước ngoài tại Việt Nam được xác định:', opts: ['Theo luật nước người đó có quốc tịch (và có năng lực như công dân VN)', 'Hoàn toàn không có NLPL tại VN', 'Chỉ theo luật nơi sinh ra', 'Do Đại sứ quán nước đó quyết định'], ans: 0, exp: 'Nội dung mục 4.2.1 trong slide bài giảng.' },
+            { id: 94, chapter: 'c4', q: 'Quốc tịch của pháp nhân tại Việt Nam theo Điều 676 BLDS 2015 được xác định theo:', opts: ['Pháp luật của nước nơi pháp nhân thành lập', 'Quốc tịch của nhân viên bảo vệ', 'Nơi ký hợp đồng đầu tiên', 'Nơi có khách hàng lớn nhất'], ans: 0, exp: 'Trên thế giới còn có tiêu chí nơi đặt trụ sở/hoạt động chính hoặc quốc tịch thể nhân quản lý.' },
+            { id: 95, chapter: 'c4', q: 'Xung đột pháp luật là hiện tượng:', opts: ['Có hai hay nhiều hệ thống pháp luật cùng có thể áp dụng cho một quan hệ dân sự có yếu tố nước ngoài', 'Hai nước có chiến tranh', 'Hai luật trong cùng một nước mâu thuẫn', 'Tòa án từ chối thụ lý vụ án'], ans: 0, exp: 'Đây là hiện tượng khách quan nhưng không xuất hiện trong mọi QHDS quốc tế.' },
+            { id: 96, chapter: 'c4', q: 'Cấu trúc của một quy phạm xung đột gồm 2 bộ phận là:', opts: ['Phần phạm vi và phần hệ thuộc', 'Phần giả định và phần chế tài', 'Phần mở đầu và kết luận', 'Phần quyền và nghĩa vụ'], ans: 0, exp: 'Phạm vi nêu quan hệ được điều chỉnh; hệ thuộc nêu luật áp dụng.' },
+            { id: 97, chapter: 'c4', q: 'Quy phạm: "Việc xác định cá nhân mất NLHVDS tại Việt Nam theo pháp luật Việt Nam" (Đ.674-3 BLDS 2015) là:', opts: ['Quy phạm xung đột một chiều', 'Quy phạm xung đột hai chiều', 'Quy phạm thực chất', 'Quy phạm cấm đoán'], ans: 0, exp: 'Vì chỉ dẫn thẳng đến duy nhất pháp luật Việt Nam.' },
+            { id: 98, chapter: 'c4', q: 'Quy phạm: "Thừa kế được xác định theo pháp luật của nước mà người để lại di sản có quốc tịch ngay trước khi chết" (Đ.680-1 BLDS 2015) là:', opts: ['Quy phạm xung đột hai chiều', 'Quy phạm xung đột một chiều', 'Quy phạm thực chất', 'Án lệ quốc tế'], ans: 0, exp: 'Vì có thể dẫn đến áp dụng luật VN hoặc luật nước ngoài tùy quốc tịch người chết.' },
+            { id: 99, chapter: 'c4', q: 'Quyền sở hữu và quyền khác đối với bất động sản thường áp dụng hệ thuộc luật nào?', opts: ['Luật nơi có vật (Lex rei sitae)', 'Luật tòa án', 'Luật nước người bán', 'Luật nhân thân'], ans: 0, exp: 'Theo Điều 678-1 BLDS 2015.' },
+            { id: 100, chapter: 'c4', q: 'Hiện tượng dẫn chiếu ngược trở lại (A → B → A) còn được gọi là:', opts: ['Dẫn chiếu cấp độ 1 (phản chí)', 'Dẫn chiếu cấp độ 2 (chuyển chí)', 'Bảo lưu trật tự công cộng', 'Lẩn tránh pháp luật'], ans: 0, exp: 'Còn A → B → C gọi là dẫn chiếu cấp độ 2 (chuyển chí).' },
+            { id: 101, chapter: 'c4', q: 'Theo Điều 668 BLDS 2015, pháp luật Việt Nam xử lý hiện tượng dẫn chiếu như thế nào?', opts: ['Chấp nhận dẫn chiếu cấp độ 1 và cấp độ 2 (trừ trường hợp các bên được quyền chọn luật)', 'Hoàn toàn không chấp nhận dẫn chiếu', 'Chỉ chấp nhận cấp độ 1', 'Chỉ chấp nhận khi các bên chọn luật'], ans: 0, exp: 'Kiến thức trọng tâm slide 4.4.5.' },
+            { id: 102, chapter: 'c4', q: 'Theo Điều 670 BLDS 2015, Tòa án Việt Nam sẽ KHÔNG áp dụng pháp luật nước ngoài khi:', opts: ['Hậu quả áp dụng trái với nguyên tắc cơ bản của pháp luật Việt Nam hoặc không xác định được nội dung', 'Luật nước ngoài viết bằng ngoại ngữ', 'Chi phí dịch thuật cao', 'Một bên là công dân Việt Nam'], ans: 0, exp: 'Nội dung mục 4.4.7 trong slide bài giảng.' },
+            { id: 103, chapter: 'c4', q: 'Doanh nghiệp VN bán 200.000 tấn phân bón cho doanh nghiệp TQ (không thỏa thuận luật áp dụng). Nguồn luật nào tự động áp dụng?', opts: ['Công ước Viên năm 1980 (CISG)', 'Chỉ BLDS Việt Nam', 'Chỉ luật thương mại Trung Quốc', 'Không có luật nào'], ans: 0, exp: 'Vì cả VN và TQ đều là thành viên CISG 1980 và các bên không thỏa thuận loại trừ.' },
+            { id: 104, chapter: 'c4', q: 'Trong tình huống DN VN kiện DN TQ (có chi nhánh & tài khoản ngân hàng tại Hà Nội), Tòa án VN có thẩm quyền không?', opts: ['Có, theo Điều 469 BLTTDS 2015 (nơi bị đơn có tài sản/chi nhánh)', 'Không, bắt buộc kiện tại Trung Quốc', 'Không, phải kiện tại Tòa án LHQ', 'Chỉ có thẩm quyền nếu TQ cho phép'], ans: 0, exp: 'Bài tập tình huống giải đáp trực tiếp trong slide 41–42.' },
+            { id: 105, chapter: 'c4', q: 'Trong tình huống Nhung (VN) kết hôn Nicolas (Pháp), Nicolas qua đời tại VN để lại tài sản ở VN. Theo slide, pháp luật áp dụng cho thừa kế và Tòa án có thẩm quyền là:', opts: ['Pháp luật Pháp; Tòa án Việt Nam có thẩm quyền', 'Pháp luật Ý; Tòa án Ý có thẩm quyền', 'Pháp luật VN; Tòa án Pháp có thẩm quyền', 'Pháp luật Mỹ; Tòa án Mỹ'], ans: 0, exp: 'Theo giải đáp tình huống 1 trong slide 43 của thầy Ngô Quốc Chiến.' }
+        ];
+
+        // =========================================================================
+        // 2. QUẢN LÝ TRẠNG THÁI & KHỞI TẠO (SHUFFLE 1 LẦN DUY NHẤT)
+        // =========================================================================
+        const CHAPTER_META = {
+            c1: { label: 'Ch.1: Mác–Lênin', cls: 'bg-red-50 text-ftu-700 border-red-200' },
+            c2: { label: 'Ch.2: Dân sự VN', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+            c3: { label: 'Ch.3: Công pháp QT', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+            c4: { label: 'Ch.4: Tư pháp QT', cls: 'bg-purple-50 text-purple-700 border-purple-200' }
+        };
+
+        const state = {
+            mainTab: 'quiz',        // 'quiz' | 'summary'
+            mode: 'practice',       // 'practice' | 'exam'
+            activeChapter: 'all',   // 'all' | 'c1' | 'c2' | 'c3' | 'c4' | 'wrong'
+            allQuestions: [],       // Shuffle 1 lần trong initQuestions()
+            visibleQuestions: [],
+            answers: {},            // { [questionId]: optionIndex }
+            wrongIds: new Set(),
+            submitted: false,
+            timerId: null,
+            timeLeft: 0,
+            totalTime: 0
+        };
+
+        function fisherYatesShuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initQuestions() {
+            state.allQuestions = RAW_QUESTIONS.map(item => ({
+                id: item.id,
+                chapter: item.chapter,
+                q: item.q,
+                exp: item.exp,
+                options: fisherYatesShuffle(
+                    item.opts.map((text, idx) => ({
+                        text,
+                        isCorrect: idx === item.ans
+                    }))
+                )
+            }));
+            applyFilter();
+        }
+
+        function switchMainTab(tab) {
+            state.mainTab = tab;
+            const isQuiz = tab === 'quiz';
+            document.getElementById('section-quiz').classList.toggle('hidden', !isQuiz);
+            document.getElementById('section-summary').classList.toggle('hidden', isQuiz);
+
+            document.getElementById('main-tab-quiz').className = isQuiz
+                ? 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-ftu-700 shadow transition-all flex items-center gap-1.5'
+                : 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-ftu-100 hover:bg-ftu-800 transition-all flex items-center gap-1.5';
+            document.getElementById('main-tab-summary').className = !isQuiz
+                ? 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-ftu-700 shadow transition-all flex items-center gap-1.5'
+                : 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-ftu-100 hover:bg-ftu-800 transition-all flex items-center gap-1.5';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function stopTimer() {
+            if (state.timerId !== null) {
+                clearInterval(state.timerId);
+                state.timerId = null;
+            }
+        }
+
+        function formatTime(sec) {
+            const s = Math.max(0, sec);
+            return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+
+        function startTimer() {
+            stopTimer();
+            state.totalTime = state.visibleQuestions.length * 36;
+            state.timeLeft = state.totalTime;
+            const timerEl = document.getElementById('exam-timer');
+            const submitBtn = document.getElementById('btn-submit-exam');
+            timerEl.textContent = formatTime(state.timeLeft);
+            timerEl.classList.remove('timer-warning');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            state.timerId = setInterval(() => {
+                state.timeLeft--;
+                timerEl.textContent = formatTime(state.timeLeft);
+                if (state.timeLeft <= 60 && state.timeLeft > 0) {
+                    timerEl.classList.add('timer-warning');
+                }
+                if (state.timeLeft <= 0) {
+                    stopTimer();
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function setMode(mode) {
+            if (state.mode === mode) return;
+            stopTimer();
+            state.mode = mode;
+            state.submitted = false;
+            state.answers = {};
+            document.getElementById('exam-result').classList.add('hidden');
+
+            const isPractice = mode === 'practice';
+            document.getElementById('btn-mode-practice').className = isPractice
+                ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-ftu-700 text-white shadow-sm transition-all'
+                : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+            document.getElementById('btn-mode-exam').className = !isPractice
+                ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-ftu-700 text-white shadow-sm transition-all'
+                : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+
+            document.getElementById('exam-bar').classList.toggle('hidden', isPractice);
+            if (!isPractice && state.visibleQuestions.length > 0) startTimer();
+            renderAllCards();
+            updateStats();
+            showToast(isPractice ? 'Chế độ Ôn tập: Chọn xong hiện đáp án ngay.' : 'Chế độ Thi thử: 36 giây/câu, nộp bài mới chấm điểm.');
+        }
+
+        function selectChapter(chapter) {
+            stopTimer();
+            state.activeChapter = chapter;
+            state.submitted = false;
+            state.answers = {};
+            document.getElementById('exam-result').classList.add('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === chapter;
+                btn.className = isActive
+                    ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-ftu-700 text-white shadow-sm'
+                    : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200';
+            });
+
+            applyFilter();
+            if (state.mode === 'exam' && state.visibleQuestions.length > 0) startTimer();
+        }
+
+        function applyFilter() {
+            if (state.activeChapter === 'all') {
+                state.visibleQuestions = [...state.allQuestions];
+            } else if (state.activeChapter === 'wrong') {
+                state.visibleQuestions = state.allQuestions.filter(q => state.wrongIds.has(q.id));
+            } else {
+                state.visibleQuestions = state.allQuestions.filter(q => q.chapter === state.activeChapter);
+            }
+            renderAllCards();
+            updateStats();
+        }
+
+        function shuffleDeckAndOptions() {
+            stopTimer();
+            state.answers = {};
+            state.submitted = false;
+            document.getElementById('exam-result').classList.add('hidden');
+            state.allQuestions = state.allQuestions.map(q => ({
+                ...q,
+                options: fisherYatesShuffle(q.options)
+            }));
+            state.visibleQuestions = fisherYatesShuffle(
+                state.activeChapter === 'all'
+                    ? state.allQuestions
+                    : state.activeChapter === 'wrong'
+                        ? state.allQuestions.filter(q => state.wrongIds.has(q.id))
+                        : state.allQuestions.filter(q => q.chapter === state.activeChapter)
+            );
+            if (state.mode === 'exam' && state.visibleQuestions.length > 0) startTimer();
+            renderAllCards();
+            updateStats();
+            showToast('Đã xáo trộn lại đề và thứ tự đáp án A/B/C/D!');
+        }
+
+        function retryWrongQuestions() {
+            if (state.wrongIds.size === 0) {
+                showToast('Bạn chưa có câu hỏi nào trả lời sai.');
+                return;
+            }
+            stopTimer();
+            state.activeChapter = 'wrong';
+            state.answers = {};
+            state.submitted = false;
+            document.getElementById('exam-result').classList.add('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200';
+            });
+            applyFilter();
+            if (state.mode === 'exam' && state.visibleQuestions.length > 0) startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentView() {
+            stopTimer();
+            state.answers = {};
+            state.submitted = false;
+            document.getElementById('exam-result').classList.add('hidden');
+            if (state.activeChapter === 'wrong') {
+                selectChapter('all');
+                return;
+            }
+            if (state.mode === 'exam' && state.visibleQuestions.length > 0) startTimer();
+            renderAllCards();
+            updateStats();
+            showToast('Đã làm mới bài làm hiện tại.');
+        }
+
+        function submitExam() {
+            if (state.submitted) return;
+            stopTimer();
+            state.submitted = true;
+            let correctCount = 0;
+            state.visibleQuestions.forEach(item => {
+                const chosen = state.answers[item.id];
+                if (chosen !== undefined && item.options[chosen].isCorrect) {
+                    correctCount++;
+                    state.wrongIds.delete(item.id);
+                } else {
+                    state.wrongIds.add(item.id);
+                }
+            });
+
+            const total = state.visibleQuestions.length;
+            const score = total > 0 ? ((correctCount / total) * 10).toFixed(2) : '0.00';
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = correctCount;
+            document.getElementById('res-total').textContent = total;
+            document.getElementById('res-time').textContent = formatTime(state.totalTime - state.timeLeft);
+            document.getElementById('exam-result').classList.remove('hidden');
+
+            const submitBtn = document.getElementById('btn-submit-exam');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            renderAllCards();
+            updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Chỉ cập nhật DOM cục bộ thẻ câu hỏi được chọn (chống lag)
+        function pickOption(questionId, optIdx) {
+            const isPractice = state.mode === 'practice';
+            if ((isPractice && state.answers[questionId] !== undefined) || (!isPractice && state.submitted)) {
+                return;
+            }
+            state.answers[questionId] = optIdx;
+
+            const item = state.visibleQuestions.find(q => q.id === questionId);
+            if (!item) return;
+
+            if (isPractice) {
+                if (item.options[optIdx].isCorrect) state.wrongIds.delete(questionId);
+                else state.wrongIds.add(questionId);
+            }
+
+            const pos = state.visibleQuestions.findIndex(q => q.id === questionId);
+            const cardEl = document.getElementById(`card-${questionId}`);
+            if (cardEl) {
+                cardEl.innerHTML = buildCardInnerHTML(item, pos);
+            }
+            updateStats();
+        }
+
+        function buildCardInnerHTML(item, pos) {
+            const chosen = state.answers[item.id];
+            const showResult = (state.mode === 'practice' && chosen !== undefined) || (state.mode === 'exam' && state.submitted);
+            const isLocked = (state.mode === 'practice' && chosen !== undefined) || state.submitted;
+            const meta = CHAPTER_META[item.chapter];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            const optionsHTML = item.options.map((opt, idx) => {
+                let btnCls = 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-800';
+                let icon = '';
+                if (showResult) {
+                    if (opt.isCorrect) {
+                        btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-medium';
+                        icon = '<i class="fa-solid fa-circle-check text-emerald-600 ml-auto shrink-0"></i>';
+                    } else if (chosen === idx) {
+                        btnCls = 'bg-rose-50 border-rose-500 text-rose-950';
+                        icon = '<i class="fa-solid fa-circle-xmark text-rose-600 ml-auto shrink-0"></i>';
+                    } else {
+                        btnCls = 'bg-slate-50 border-slate-200 text-slate-400';
+                    }
+                } else if (chosen === idx) {
+                    btnCls = 'bg-ftu-50 border-ftu-700 text-ftu-950 ring-1 ring-ftu-700 font-medium';
+                }
+                return `
+                    <button onclick="pickOption(${item.id}, ${idx})" ${isLocked ? 'disabled' : ''}
+                        class="option-btn w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-center gap-3 text-sm ${btnCls}">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-bold text-xs shrink-0">${letters[idx]}</span>
+                        <span class="flex-1 leading-snug">${opt.text}</span>
+                        ${icon}
+                    </button>
+                `;
+            }).join('');
+
+            const expHTML = showResult ? `
+                <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border-l-4 border-ftu-700 text-xs sm:text-sm text-slate-700 leading-relaxed fade-in">
+                    <strong class="text-ftu-700"><i class="fa-solid fa-lightbulb mr-1"></i> Giải thích:</strong> ${item.exp}
+                </div>
+            ` : '';
+
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Câu ${pos + 1}</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${meta.cls}">${meta.label}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">${item.q}</h3>
+                <div class="grid grid-cols-1 gap-2">${optionsHTML}</div>
+                ${expHTML}
+            `;
+        }
+
+        function renderAllCards() {
+            const container = document.getElementById('quiz-container');
+            const emptyState = document.getElementById('empty-state');
+
+            if (state.visibleQuestions.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+            container.innerHTML = state.visibleQuestions.map((item, pos) => `
+                <div id="card-${item.id}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 fade-in">
+                    ${buildCardInnerHTML(item, pos)}
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const total = state.visibleQuestions.length;
+            let done = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            state.visibleQuestions.forEach(item => {
+                const chosen = state.answers[item.id];
+                if (chosen !== undefined) {
+                    done++;
+                    if (state.mode === 'practice' || state.submitted) {
+                        if (item.options[chosen].isCorrect) correct++;
+                        else wrong++;
+                    }
+                }
+            });
+
+            const unanswered = total - done;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-unanswered').textContent = unanswered;
+            document.getElementById('wrong-badge').textContent = state.wrongIds.size;
+            document.getElementById('btn-retry-wrong').disabled = state.wrongIds.size === 0;
+            document.getElementById('progress-done').textContent = done;
+            document.getElementById('progress-total').textContent = total;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        window.onload = function() {
+            initQuestions();
+        };
+    </script>
+</body>
+</html>
